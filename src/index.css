@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+  
+  --color-gold-50: #fbf9f2;
+  --color-gold-100: #f4edd9;
+  --color-gold-200: #e8d7b0;
+  --color-gold-300: #d8b87c;
+  --color-gold-400: #c9984e;
+  --color-gold-500: #b87d31;
+  --color-gold-600: #9e6426;
+  --color-gold-700: #7f4b20;
+  --color-gold-800: #673b1e;
+  --color-gold-900: #55311b;
+  --color-gold-primary: #d4af37;
+  --color-gold-light: #f4ebd0;
+
+  --color-navy-50: #f4f6f8;
+  --color-navy-100: #e5e9ef;
+  --color-navy-200: #cad3e0;
+  --color-navy-300: #a2b4cb;
+  --color-navy-400: #738eb2;
+  --color-navy-500: #526f97;
+  --color-navy-600: #40577a;
+  --color-navy-700: #334663;
+  --color-navy-800: #0a192f;
+  --color-navy-900: #0d1b2a;
+  --color-navy-950: #0b132b;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #0a192f;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4af37;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b87d31;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #fafbfc;
+  color: #1e293b;
+  overflow-x: hidden;
+  margin: 0;
+}
+
+@keyframes shine {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(to right, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fcf6ba 75%, #bf953f 100%);
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+.gold-gradient-bg {
+  background: linear-gradient(135deg, #bf953f 0%, #fcf6ba 30%, #b38728 70%, #bf953f 100%);
+}
+
+.glassmorphism {
+  background: rgba(10, 25, 47, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.gold-border-hover {
+  transition: all 0.3s ease;
+}
+
+.gold-border-hover:hover {
+  border-color: #d4af37;
+  box-shadow: 0 10px 30px -15px rgba(212, 175, 55, 0.3);
+}
+
+/* GSAP Reveal animations helper */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+}
