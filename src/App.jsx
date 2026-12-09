@@ -11,34 +11,38 @@ import FreeHomeVisit from './components/FreeHomeVisit';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import MobileStickyBar from './components/MobileStickyBar';
+import './App.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   useEffect(() => {
-    // Select all elements with the 'reveal' class
-    const revealElements = document.querySelectorAll('.reveal');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      gsap.set('.reveal', { opacity: 1, y: 0 });
+      return undefined;
+    }
 
-    revealElements.forEach((element) => {
-      gsap.fromTo(
-        element,
-        {
-          opacity: 0,
-          y: 40,
-        },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: element,
-            start: 'top 85%', // starts when the top of the element hits 85% of the viewport height
-            toggleActions: 'play none none none', // play once
-          },
-        }
-      );
+    const context = gsap.context(() => {
+      gsap.utils.toArray('.reveal').forEach((element) => {
+        gsap.fromTo(
+          element,
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: element,
+              start: 'top 85%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
     });
+
+    return () => context.revert();
   }, []);
 
   return (

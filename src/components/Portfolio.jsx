@@ -105,7 +105,7 @@ export default function Portfolio() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Title */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-8">
           <span className="font-heading font-semibold text-xs sm:text-sm text-gold-primary tracking-[0.25em] uppercase">
             Our Work Portfolio
           </span>
@@ -164,7 +164,7 @@ export default function Portfolio() {
                 </div>
 
                 {/* Always-visible category badge (bottom-left default) */}
-                <span className="absolute top-4 left-4 bg-navy-800/90 text-gold-primary border border-gold-primary/20 text-[10px] font-heading font-bold px-3 py-1 rounded-full uppercase tracking-wider group-hover:opacity-0 transition-opacity">
+                <span className="absolute top-4 left-4 bg-white/95 text-navy-800 border border-white/80 text-[10px] font-heading font-bold px-3 py-1 rounded-full uppercase tracking-wider group-hover:opacity-0 transition-opacity">
                   {project.category}
                 </span>
               </div>

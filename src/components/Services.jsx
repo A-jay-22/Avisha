@@ -154,17 +154,17 @@ export default function Services() {
           ))}
 
           {/* Special CTA Card */}
-          <div className="reveal bg-gradient-to-br from-navy-900 to-navy-800 border border-gold-primary/30 rounded-2xl p-8 flex flex-col justify-between items-center text-center shadow-lg relative overflow-hidden lg:col-span-1 lg:max-w-md lg:mx-auto w-full">
+          <div className="reveal bg-[#f7f3e8] border border-[#e8dcb9] rounded-2xl p-8 flex flex-col justify-between items-center text-center shadow-sm relative overflow-hidden lg:col-span-1 lg:max-w-md lg:mx-auto w-full">
             <div className="absolute top-[-20%] right-[-20%] w-48 h-48 bg-gold-primary/10 rounded-full blur-2xl"></div>
             
             <div className="my-auto flex flex-col items-center">
-              <span className="text-gold-primary font-heading font-bold text-xs uppercase tracking-widest bg-gold-500/10 px-4 py-1.5 rounded-full mb-6 border border-gold-primary/20">
+              <span className="text-gold-primary font-heading font-bold text-xs uppercase tracking-widest bg-white/80 px-4 py-1.5 rounded-full mb-6 border border-[#e8dcb9]">
                 SPECIAL OFFER
               </span>
-              <h3 className="font-heading font-bold text-2xl text-white mb-4 leading-tight">
+              <h3 className="font-heading font-bold text-2xl text-navy-800 mb-4 leading-tight">
                 Need a Custom Solution For Your Property?
               </h3>
-              <p className="font-sans text-gray-300 text-sm sm:text-base mb-8 max-w-xs leading-relaxed">
+              <p className="font-sans text-slate-600 text-sm sm:text-base mb-8 max-w-xs leading-relaxed">
                 Contact our consultants for site inspection, design catalog previews, and a customized quotation.
               </p>
             </div>

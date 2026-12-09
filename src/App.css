@@ -1,1 +1,11 @@
-/* Cleared default styles to prevent conflicts with Tailwind */
+.hero-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.hero-scene canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}

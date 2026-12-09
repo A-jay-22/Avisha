@@ -30,8 +30,8 @@ export default function Header() {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
-        ? 'glassmorphism border-b border-navy-700/50 py-3 shadow-lg'
-        : 'bg-navy-800/90 py-5'
+        ? 'glassmorphism border-b border-slate-200/80 py-3 shadow-sm'
+        : 'bg-white/95 py-3 shadow-sm'
         }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -46,7 +46,7 @@ export default function Header() {
               />
             </div>
             <div className="flex flex-col">
-              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-wider text-white group-hover:text-gold-primary transition-colors">
+              <span className="font-heading font-extrabold text-lg sm:text-xl tracking-wider text-navy-800 group-hover:text-gold-primary transition-colors">
                 AVISHA
               </span>
               <span className="font-sans text-[10px] sm:text-xs text-gold-primary tracking-[0.2em] font-semibold uppercase">
@@ -56,12 +56,12 @@ export default function Header() {
           </a>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden xl:flex items-center gap-6 2xl:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
-                className="text-gray-300 hover:text-gold-primary font-medium text-sm transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold-primary after:transition-all hover:after:w-full"
+                className="text-slate-600 hover:text-gold-primary font-medium text-sm transition-colors relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-gold-primary after:transition-all hover:after:w-full"
               >
                 {link.name}
               </a>
@@ -69,12 +69,12 @@ export default function Header() {
           </nav>
 
           {/* Call CTA Button (Desktop) */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             <a
               href="tel:919617181552"
               className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-primary text-navy-800 font-bold px-5 py-2.5 rounded-full hover:scale-105 transition-all shadow-md shadow-gold-700/20"
             >
-              <FiPhone className="animate-bounce" />
+              <FiPhone />
               <span>Call Now</span>
             </a>
           </div>
@@ -82,8 +82,10 @@ export default function Header() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="lg:hidden text-white hover:text-gold-primary p-2 transition-colors focus:outline-none"
+            className="xl:hidden text-navy-800 hover:text-gold-primary p-2 transition-colors focus:outline-none"
             aria-label="Toggle menu"
+            aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {isMobileMenuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
           </button>
@@ -91,8 +93,19 @@ export default function Header() {
       </div>
 
       {/* Mobile Drawer Navigation */}
+      {isMobileMenuOpen && (
+        <button
+          type="button"
+          aria-label="Close navigation menu"
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="fixed inset-0 z-30 bg-navy-950/20 xl:hidden"
+        />
+      )}
       <div
-        className={`fixed inset-y-0 right-0 z-40 w-full max-w-xs bg-navy-950 p-6 shadow-2xl transition-transform duration-350 ease-in-out lg:hidden flex flex-col justify-between ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
+        id="mobile-navigation"
+        aria-hidden={!isMobileMenuOpen}
+        inert={!isMobileMenuOpen}
+        className={`fixed inset-y-0 right-0 z-40 w-full max-w-xs bg-white p-6 shadow-2xl transition-transform duration-350 ease-in-out xl:hidden flex flex-col justify-between ${isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
       >
         <div>
@@ -104,7 +117,7 @@ export default function Header() {
                 className="h-10 w-10 object-contain rounded border border-gold-primary p-0.5 bg-white"
               />
               <div className="flex flex-col">
-                <span className="font-heading font-bold text-white text-base">
+                <span className="font-heading font-bold text-navy-800 text-base">
                   AVISHA
                 </span>
                 <span className="font-sans text-[9px] text-gold-primary tracking-widest font-semibold uppercase">
@@ -114,7 +127,8 @@ export default function Header() {
             </div>
             <button
               onClick={() => setIsMobileMenuOpen(false)}
-              className="text-white hover:text-gold-primary p-2 transition-colors focus:outline-none"
+              className="text-navy-700 hover:text-gold-primary p-2 transition-colors focus:outline-none"
+              aria-label="Close menu"
             >
               <FiX size={24} />
             </button>
@@ -126,7 +140,7 @@ export default function Header() {
                 key={link.name}
                 href={link.href}
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="text-gray-300 hover:text-gold-primary font-medium text-base py-2 border-b border-navy-800 transition-colors"
+                className="text-slate-700 hover:text-gold-primary font-medium text-base py-2 border-b border-slate-200 transition-colors"
               >
                 {link.name}
               </a>
